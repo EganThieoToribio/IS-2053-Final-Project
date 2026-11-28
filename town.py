@@ -112,11 +112,11 @@ def chose_what_to_do(player: Player) -> str:
     main_message = MAIN_SCREEN.replace("~PLAYERNAME~", player.name)
 
     # Display the menu and get the player's choice.
-    game_state = 
+    game_state = input(main_message)
 
     # Validate the player's choice.
-    while :
-        game_state = 
+    while game_state not in VALID_MAIN_CHOICES:
+        game_state = input(MAIN_REPEAT_MESSAGE)
 
     # Return the validated choice to game.py.
-    return 
+    return game_state
