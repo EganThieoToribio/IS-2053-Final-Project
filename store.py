@@ -107,7 +107,7 @@ def shop(player: Player):
                 print("You already own a Weighted Rock!")
 
             # Otherwise, check whether the player can afford it.
-            elif player.money == True:
+            elif player.money >= ROCK_PRICE:
 
                 # Subtract the price from the player's money.
                 # HINT: Look at the Player methods in game_utils.py.
@@ -137,7 +137,7 @@ def shop(player: Player):
             if player.has_paper_armor == True:
                 print("You already own Paper Armor!")
 
-            elif player.money == True:
+            elif player.money >= PAPER_PRICE:
 
                 # Pay for the item.
                 player.pay_gold(PAPER_PRICE)
@@ -165,7 +165,7 @@ def shop(player: Player):
             if player.has_sharpened_scissors == True:
                 print("You already own Sharpened Scissors!")
 
-            elif player.money == True:
+            elif player.money >= SCISSORS_PRICE:
 
                 # Pay for the item.
                 player.pay_gold(SCISSORS_PRICE)
@@ -195,7 +195,7 @@ def shop(player: Player):
                 print("You already have the Crown of the Three Hands!")
 
             # Otherwise, check whether the player can afford it.
-            elif player.money == True:
+            elif player.money >= CROWN_PRICE:
 
                 # Pay for the crown.
                 player.pay_gold(CROWN_PRICE)
