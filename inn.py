@@ -63,7 +63,7 @@ def rest(player: Player):
 
             # Check whether the player has enough gold.
             # HINT: look at the player class' attributes.
-            if player.money == True:
+            if player.money >= INN_PRICE:
 
                 # Pay for the room.
                 # HINT: Look at the methods available in the Player class.
@@ -71,7 +71,7 @@ def rest(player: Player):
 
                 # Restore the player's health to full.
                 # HINT: Look at the methods available in the Player class.
-                player.health(player.max_health)
+                player.refill_health()
 
                 print("You stay the night at the inn.")
                 print("Your health is back to full!")
