@@ -59,7 +59,7 @@ def rest(player: Player):
             player_inn_choice = input(INN_REPEAT_MESSAGE)
 
         # Choice "1" means the player wants to rest.
-        if player_inn_choice == 1:
+        if player_inn_choice == "1":
 
             # Check whether the player has enough gold.
             # HINT: look at the player class' attributes.
@@ -84,7 +84,7 @@ def rest(player: Player):
                 is_player_inning = False
 
         # Choice "2" means the player wants to leave.
-        elif player_inn_choice == 2:
+        elif player_inn_choice == "2":
             print("You leave the inn.")
 
             # End the inn loop.
