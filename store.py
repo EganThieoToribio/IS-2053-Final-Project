@@ -100,7 +100,7 @@ def shop(player: Player):
         # ----------------------------------------------------
         # CHOICE 1: WEIGHTED ROCK
         # ----------------------------------------------------
-        if player_store_choice == 1:
+        if player_store_choice == "1":
 
             # First, check whether the player already owns it.
             if player.has_weighted_rock == True:
@@ -132,7 +132,7 @@ def shop(player: Player):
         # ----------------------------------------------------
         # CHOICE 2: PAPER ARMOR
         # ----------------------------------------------------
-        elif player_store_choice == 2:
+        elif player_store_choice == "2":
 
             if player.has_paper_armor == True:
                 print("You already own Paper Armor!")
@@ -160,7 +160,7 @@ def shop(player: Player):
         # ----------------------------------------------------
         # CHOICE 3: SHARPENED SCISSORS
         # ----------------------------------------------------
-        elif player_store_choice == 3:
+        elif player_store_choice == "3":
 
             if player.has_sharpened_scissors == True:
                 print("You already own Sharpened Scissors!")
@@ -188,7 +188,7 @@ def shop(player: Player):
         # ----------------------------------------------------
         # CHOICE 4: CROWN OF THE THREE HANDS
         # ----------------------------------------------------
-        elif player_store_choice == 4:
+        elif player_store_choice == "4":
 
             # Check whether the player already owns the crown.
             if player.has_crown == True:
@@ -219,7 +219,7 @@ def shop(player: Player):
         # ----------------------------------------------------
         # CHOICE 5: LEAVE
         # ----------------------------------------------------
-        elif ...:
+        elif player_store_choice == "5":
             print("You leave the shop.")
             still_shopping = False
 
