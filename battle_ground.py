@@ -262,13 +262,13 @@ def rps(player: Player, enemy: Enemy) -> int:
 
     # The player's input is currently a string.
     # Convert it to an integer.
-    player_rps_choice = input(int(player_rps_choice))
+    player_rps_choice = int(player_rps_choice)
 
     # Ask the Enemy object to generate its RPS choice.
     enemy_rps_choice = enemy.rps_choice()
 
     # Determine who won the round.
-    rps_outcome = determine_rps_winner(int(player_rps_choice), enemy_rps_choice)
+    rps_outcome = determine_rps_winner(player_rps_choice, enemy_rps_choice)
 
     return rps_outcome
 
