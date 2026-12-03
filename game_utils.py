@@ -3,11 +3,13 @@ import random
 ROCK = 1
 PAPER = 2
 SCISSORS = 3
+GLOCK = 4
 
 MOVE_NAMES = {
     ROCK: "Rock",
     PAPER: "Paper",
     SCISSORS: "Scissors",
+    GLOCK: "Glock",
 }
 
 

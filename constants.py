@@ -17,6 +17,7 @@ RPS_MAP = {
     1: "Rock",
     2: "Paper",
     3: "Scissors",
+    4: "Glock",
 }
 
 ROCK_PRICE = 5
@@ -28,4 +29,8 @@ PAPER_MAX_HEALTH_BONUS = 20
 SCISSORS_PRICE = 5
 SCISSORS_MAX_DAMAGE_BONUS = 5
 
+GLOCK_WITH_A_SWITCH_DAMAGE = 1200
+
 CROWN_PRICE = 30
+
+
