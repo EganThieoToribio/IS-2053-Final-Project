@@ -51,19 +51,15 @@ def check_if_win_or_dead(
     # If the enemy has no health left,
     # the player won.
     # HINT: look at what attributes the enemy has
-    if ...:
-        fights_over = ...
-        winner = ...
+    if enemy.health <= 0:
+        fights_over = True
+        winner = "player"
 
-    # Otherwise, if the player has no health left,
-    # the enemy won.
-    # HINT: look at what attributes the player has
-    elif ...:
-        fights_over = ...
-        winner = ...
+    elif player.health <= 0:
+        fights_over = True
+        winner = "enemy"
 
-    # Return BOTH values as a tuple.
-    return ..., ...
+    return fights_over, winner
 
 
 def fight_or_run(player: Player, enemy: Enemy) -> str:
@@ -96,17 +92,19 @@ def fight_or_run(player: Player, enemy: Enemy) -> str:
     # Replace ~ENEMYNAME~ with the enemy's name.
     # Replace ~HEALTH~ with the player's current health as a string.
     # my_string.replace("old text", "new text")
-    fight_message = ...
-    fight_message = ...
+    fight_message = fight_message.replace("~ENEMYNAME~", enemy.name)
+    fight_message = fight_message.replace("~HEALTH~", str(player.health))
 
     # Ask the player whether they want to fight or run.
-    fight_run_choice = ...
+    print(fight_message)
+    fight_run_choice = input().strip()
 
     # Validate the player's choice.
-    while ...:
-        fight_run_choice = ...
+    while fight_run_choice not in VALID_FIGHT_RUN_CHOICES:
+        print(FIGHT_RUN_REPEAT_MESSAGE)
+        fight_run_choice = input().strip()
 
-    return ...
+    return fight_run_choice
 
 
 def determine_rps_winner(
