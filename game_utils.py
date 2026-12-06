@@ -26,17 +26,20 @@ class Player:
         money: int,
         min_damage: int,
         max_damage: int,
+        lives: int,
     ):
         self.name = name
         self.max_health = max(1, max_health)
         self.health = self.max_health
         self.min_damage = max(0, min_damage)
         self.max_damage = max(self.min_damage, max_damage)
+        self.lives = max(0, lives)
         self.money = max(0, money)
         self.has_weighted_rock = False
         self.has_paper_armor = False
         self.has_sharpened_scissors = False
         self.has_crown = False
+        self.has_extra_life = False
 
     def is_alive(self) -> bool:
         return self.health > 0
@@ -58,6 +61,9 @@ class Player:
             self.money -= price
             return True
         return False
+
+    def update_lives(self, extra: int):
+        self.lives += extra
 
     def update_min_dmg(self, bonus: int):
         self.min_damage += bonus

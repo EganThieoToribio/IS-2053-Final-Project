@@ -18,6 +18,8 @@ from constants import (
     SCISSORS_PRICE,
     SCISSORS_MAX_DAMAGE_BONUS,
     CROWN_PRICE,
+    EXTRA_LIFE_PRICE,
+    EXTRA_LIFE_ADDED
 )
 
 
@@ -186,9 +188,33 @@ def shop(player: Player):
                 print("You do not have enough gold.")
 
         # ----------------------------------------------------
-        # CHOICE 4: CROWN OF THE THREE HANDS
+        # CHOICE 4: EXTRA LIFE
         # ----------------------------------------------------
         elif player_store_choice == "4":
+
+            if player.has_extra_life == True:
+                print("You already have an extra life!")
+
+            elif player.money >= EXTRA_LIFE_PRICE:
+
+                player.pay_gold(EXTRA_LIFE_PRICE)
+
+                player.has_extra_life = True
+
+                player.update_lives(EXTRA_LIFE_ADDED)
+
+                print("You bought an extra life!")
+                print(
+                    "You now possess one extra life that can save you!"
+                )
+
+            else:
+                print("You do not have enough gold.")
+
+        # ----------------------------------------------------
+        # CHOICE 5: CROWN OF THE THREE HANDS
+        # ----------------------------------------------------
+        elif player_store_choice == "5":
 
             # Check whether the player already owns the crown.
             if player.has_crown == True:
@@ -217,9 +243,9 @@ def shop(player: Player):
                 print("You do not have enough gold.")
 
         # ----------------------------------------------------
-        # CHOICE 5: LEAVE
+        # CHOICE 6: LEAVE
         # ----------------------------------------------------
-        elif player_store_choice == "5":
+        elif player_store_choice == "6":
             print("You leave the shop.")
             still_shopping = False
 

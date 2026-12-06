@@ -182,6 +182,7 @@ What would you like to buy?
 Enter "1" for Weighted Rock             - {ROCK_PRICE} gold
 Enter "2" for Paper Armor               - {PAPER_PRICE} gold
 Enter "3" for Sharpened Scissors        - {SCISSORS_PRICE} gold
+Enter "4" for Extra Life                - {SCISSORS_PRICE} gold
 Enter "4" for Crown of the Three Hands  - {CROWN_PRICE} gold
 
 Enter "5" to leave the shop
@@ -194,6 +195,7 @@ VALID_STORE_CHOICES = [
     "3",
     "4",
     "5",
+    "6",
 ]
 
 STORE_REPEAT_MESSAGE = """\
@@ -202,7 +204,42 @@ Sorry, please enter a valid option.
 Enter "1" for Weighted Rock
 Enter "2" for Paper Armor
 Enter "3" for Sharpened Scissors
-Enter "4" for Crown of the Three Hands
-Enter "5" to leave the shop
+Enter "4" for Extra Life
+Enter "5" for Crown of the Three Hands
+Enter "6" to leave the shop
+
+"""
+
+###############################################
+# CASINO
+###############################################
+
+CASINO_MESSAGE = f"""\
+Welcome to the Casino!
+
+What game would you like to play?
+
+Enter "1" for Slots                    - {ROCK_PRICE} gold
+Enter "2" for Black Jack               - {PAPER_PRICE} gold
+Enter "3" for Russian Roulette         - {SCISSORS_PRICE} gold
+
+Enter "4" to leave the Casino
+
+"""
+
+VALID_CASINO_CHOICES = [
+    "1",
+    "2",
+    "3",
+    "4",
+]
+
+CASINO_REPEAT_MESSAGE = """\
+Sorry, please enter a valid option.
+
+Enter "1" for Slots
+Enter "2" for Black Jack
+Enter "3" for Russian Roulette
+Enter "4" to leave the Casino
 
 """

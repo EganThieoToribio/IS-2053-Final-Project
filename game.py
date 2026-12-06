@@ -16,6 +16,7 @@ from greet import initialize_player
 from town import chose_what_to_do
 from store import shop
 from inn import rest
+from casino import gamble
 from battle_ground import battle
 
 
@@ -41,6 +42,8 @@ def main():
             battle(player)
         elif game_state == "3": 
             rest(player)
+        elif game_state == "4":
+            gamble(player)
         elif game_state == "exit": 
             print("Thanks for playing. Sorry to see you leave!")
             input("Press Enter to exit...")
