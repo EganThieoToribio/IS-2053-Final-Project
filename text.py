@@ -4,6 +4,7 @@ from constants import (
     PAPER_PRICE,
     SCISSORS_PRICE,
     CROWN_PRICE,
+    EXTRA_LIFE_PRICE,
 )
 
 ###############################################
@@ -182,10 +183,9 @@ What would you like to buy?
 Enter "1" for Weighted Rock             - {ROCK_PRICE} gold
 Enter "2" for Paper Armor               - {PAPER_PRICE} gold
 Enter "3" for Sharpened Scissors        - {SCISSORS_PRICE} gold
-Enter "4" for Extra Life                - {SCISSORS_PRICE} gold
-Enter "4" for Crown of the Three Hands  - {CROWN_PRICE} gold
-
-Enter "5" to leave the shop
+Enter "4" for Extra Life                - {EXTRA_LIFE_PRICE} gold
+Enter "5" for Crown of the Three Hands  - {CROWN_PRICE} gold
+Enter "6" to leave the shop
 
 """
 

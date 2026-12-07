@@ -40,6 +40,8 @@ class Player:
         self.has_sharpened_scissors = False
         self.has_crown = False
         self.has_extra_life = False
+        self.has_extra_life = False
+        self.has_extra_life = False
 
     def is_alive(self) -> bool:
         return self.health > 0
