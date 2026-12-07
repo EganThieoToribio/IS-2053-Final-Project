@@ -2,6 +2,10 @@
 import random
 
 from game_utils import Player
+from constants import (
+    SLOTS_PRICE,
+    CHANCE_CHALLENGE_PRICE,
+)
 from text import (
     CASINO_MESSAGE,
     VALID_CASINO_CHOICES,
@@ -12,7 +16,7 @@ from text import (
 def play_slots(player: Player):
     """Play a simple slots game using in-game gold."""
 
-    cost = 5
+    cost = SLOTS_PRICE
 
     if not player.pay_gold(cost):
         print("You don't have enough gold to play!")
@@ -48,6 +52,42 @@ def play_slots(player: Player):
 
     print(f"Remaining gold: {player.money}")
 
+def play_chance_challenge(player: Player):
+    """Give the player three rounds to win a prize."""
+
+    cost = CHANCE_CHALLENGE_PRICE
+
+    if not player.pay_gold(cost):
+        print("You don't have enough gold to play!")
+        return
+
+    print("\nWelcome to the Chance Challenge!")
+    print("You have three rounds.")
+
+    for round_number in range(1, 4):
+        input(f"\nPress Enter for round {round_number}...")
+
+        roll = random.randint(1, 6)
+        print(f"You rolled a {roll}!")
+
+        if roll == 6:
+            print("You won! You unlocked the special item!")
+            player.has_glock_with_a_switch = True
+            return
+
+        elif roll == 3 or roll == 4:
+            print("Nothing happens!")
+
+        else:
+            print("You lost a life!")
+            player.lives -= 1
+
+            if player.lives <= 0:
+                player.lives = 0
+                print("You have no lives remaining!")
+                return
+
+    print("You completed all three rounds!")
 
 def gamble(player: Player):
     """Allow the player to choose a casino game."""
@@ -64,12 +104,9 @@ def gamble(player: Player):
             play_slots(player)
 
         elif player_gambling_choice == "2":
-            print("Blackjack is coming soon!")
+            play_chance_challenge(player)
 
         elif player_gambling_choice == "3":
-            print("This game is not available yet!")
-
-        elif player_gambling_choice == "4":
             print("You leave the casino.")
             still_gambling = False
 

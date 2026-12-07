@@ -233,11 +233,12 @@ def initialize_player() -> Player:
     # Use stats["health"] as the player's max_health.
     # Player automatically initializes current health to max_health.
     player = Player(
-        name= player_name,
-        money= stats["money"],
-        max_health= stats["health"],
-        min_damage= stats["min_damage"],
-        max_damage= stats["max_damage"],
-    )
+    name=player_name,
+    money=stats["money"],
+    max_health=stats["health"],
+    min_damage=stats["min_damage"],
+    max_damage=stats["max_damage"],
+    lives=1,
+)
 
     return player

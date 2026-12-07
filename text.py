@@ -75,19 +75,20 @@ GAME OVER
 # TOWN
 ###############################################
 
-MAIN_SCREEN = """\
+MAIN_SCREEN = """
 ~PLAYERNAME~, what would you like to do?
 Enter "1" for shopping
 Enter "2" for fighting
 Enter "3" for sleep
+Enter "4" for the Casino
 Or type "exit" if you are done with this nonsense!
-
 """
 
 VALID_MAIN_CHOICES = [
     "1",
     "2",
     "3",
+    "4",
     "exit",
 ]
 
@@ -96,8 +97,8 @@ Sorry, please enter a valid option.
 Enter "1" for shopping
 Enter "2" for fighting
 Enter "3" for sleep
+Enter "4" for the Casino
 Or type "exit" if you are done with this nonsense!
-
 """
 
 ###############################################
@@ -214,32 +215,33 @@ Enter "6" to leave the shop
 # CASINO
 ###############################################
 
-CASINO_MESSAGE = f"""\
+CASINO_MESSAGE = """\
 Welcome to the Casino!
 
 What game would you like to play?
 
-Enter "1" for Slots                    - {ROCK_PRICE} gold
-Enter "2" for Black Jack               - {PAPER_PRICE} gold
-Enter "3" for Russian Roulette         - {SCISSORS_PRICE} gold
+Enter "1" for Slots - 5 gold
+Enter "2" for Chance Challenge - 20 gold
 
-Enter "4" to leave the Casino
-
+Enter "3" to leave the Casino
 """
 
 VALID_CASINO_CHOICES = [
     "1",
     "2",
     "3",
-    "4",
+]
+
+VALID_CASINO_CHOICES = [
+    "1",
+    "2",
+    "3",
 ]
 
 CASINO_REPEAT_MESSAGE = """\
 Sorry, please enter a valid option.
 
 Enter "1" for Slots
-Enter "2" for Black Jack
-Enter "3" for Russian Roulette
-Enter "4" to leave the Casino
-
+Enter "2" for Chance Challenge
+Enter "3" to leave the Casino
 """
