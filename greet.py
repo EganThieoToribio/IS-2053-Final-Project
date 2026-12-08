@@ -29,6 +29,11 @@ from constants import (
     STARTING_MIN_DMG_HIGH,
     STARTING_MAX_DMG_LOW,
     STARTING_MAX_DMG_HIGH,
+    GREEN,
+    RED,
+    YELLOW,
+    BLUE,
+    RESET,
 )
 
 
@@ -114,11 +119,10 @@ def display_stats(stats: dict[str, int]):
     # stats["money"]
 
     print(WIZARD_STATS_MESSAGE)
-
-    print(f"Starting Money: {stats["money"]}")
-    print(f"Starting Health: {stats["health"]}")
-    print(f"Minimum Damage: {stats["min_damage"]}")
-    print(f"Maximum Damage: {stats["max_damage"]}")
+    print(f"Starting Money: {YELLOW}{stats['money']}{RESET}")
+    print(f"Starting Health: {GREEN}{stats['health']}{RESET}")
+    print(f"Minimum Damage: {BLUE}{stats['min_damage']}{RESET}")
+    print(f"Maximum Damage: {BLUE}{stats['max_damage']}{RESET}")
 
 
 def wizard_reroll(player_name: str) -> dict[str, int]:
@@ -163,7 +167,7 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
         # Display the current stats.
         display_stats(stats)
 
-        print(f"\nLetters remaining: {letters_remaining}")
+        print(f"\nLetters remaining: {RED}{letters_remaining}{RESET}")
 
         # Ask the player whether they want to keep or reroll.
         choice = input(WIZARD_CHOICE_MESSAGE)

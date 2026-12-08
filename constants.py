@@ -1,3 +1,12 @@
+RED = "\033[91m"      # Damage, losses, errors, danger
+GREEN = "\033[92m"    # Health, healing, wins, jackpots
+YELLOW = "\033[93m"   # Gold, money, prizes, highlights
+BLUE = "\033[94m"     # Items, stats
+MAGENTA = "\033[95m"  # Wizard, magic, casino
+CYAN = "\033[96m"     # Greetings, locations, titles
+BOLD = "\033[1m"      # Emphasis
+RESET = "\033[0m"     # Resets text back to normal white/gray
+
 
 STARTING_MONEY_LOW = 0
 STARTING_MONEY_HIGH = 10

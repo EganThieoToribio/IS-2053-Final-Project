@@ -10,7 +10,7 @@ from text import (
     VALID_INN_CHOICES,
     INN_REPEAT_MESSAGE,
 )
-from constants import INN_PRICE
+from constants import INN_PRICE, RED, GREEN, CYAN, RESET
 
 
 def rest(player: Player):
@@ -73,11 +73,11 @@ def rest(player: Player):
                 # HINT: Look at the methods available in the Player class.
                 player.refill_health()
 
-                print("You stay the night at the inn.")
-                print("Your health is back to full!")
+                print(f"{CYAN}You stay the night at the inn.{RESET}")
+                print(f"{GREEN}Your health is back to full!{RESET}")
 
             else:
-                print("You don't have enough gold to rest here!")
+                print(f"{RED}You don't have enough gold to rest here!{RESET}")
                 print("You leave the inn.")
 
                 # End the inn loop.

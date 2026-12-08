@@ -5,7 +5,7 @@
 # ============================================================
 import sys
 import random
-
+from constants import RPS_MAP, RED, GREEN, YELLOW, CYAN, BOLD, RESET
 from game_utils import Player, Enemy
 from text import (
     FIGHT_RUN_MESSAGE,
@@ -48,9 +48,8 @@ def check_if_win_or_dead(
     fights_over = False
     winner = ""
 
-        # If the enemy has no health left,
+    # If the enemy has no health left,
     # the player won.
-    # HINT: look at what attributes the enemy has
     if enemy.health <= 0:
         fights_over = True
         winner = "player"
@@ -90,22 +89,15 @@ def fight_or_run(player: Player, enemy: Enemy) -> str:
     fight_message = FIGHT_RUN_MESSAGE
 
     # Replace the placeholders in the message.
-    #
-    # HINT: look at the fight_run_message
-    # Replace ~ENEMYNAME~ with the enemy's name.
-    # Replace ~HEALTH~ with the player's current health as a string.
-    # my_string.replace("old text", "new text")
     fight_message = fight_message.replace("~ENEMYNAME~", enemy.name)
     fight_message = fight_message.replace("~HEALTH~", str(player.health))
 
     # Ask the player whether they want to fight or run.
-    print(fight_message)
-    fight_run_choice = input().strip()
+    fight_run_choice = input(fight_message).strip()
 
     # Validate the player's choice.
     while fight_run_choice not in VALID_FIGHT_RUN_CHOICES:
-        print(FIGHT_RUN_REPEAT_MESSAGE)
-        fight_run_choice = input().strip()
+        fight_run_choice = input(FIGHT_RUN_REPEAT_MESSAGE).strip()
 
     return fight_run_choice
 
@@ -141,13 +133,13 @@ def determine_rps_winner(
     enemy_choice_text = RPS_MAP[enemy_rps_choice]
 
     print()
-    print(f"You picked: {player_choice_text}")
-    print(f"They picked: {enemy_choice_text}")
+    print(f"You picked: {CYAN}{player_choice_text}{RESET}")
+    print(f"They picked: {RED}{enemy_choice_text}{RESET}")
     print()
 
     # If both choices are the same, it is a draw.
     if player_rps_choice == enemy_rps_choice:
-        print(f"You both chose {player_choice_text}")
+        print(f"{YELLOW}You both chose {player_choice_text}{RESET}")
         return 3
 
     # Otherwise, check all three ways the player can win.
@@ -161,11 +153,8 @@ def determine_rps_winner(
         # Scissors beat Paper
         (player_rps_choice == 3 and enemy_rps_choice == 2)
     ):
-        print(
-            f"You win! {player_choice_text} "
-            f"beats {enemy_choice_text}"
-        )
-        return 1
+        print(f"{RED}You lose! {enemy_choice_text} beats {player_choice_text}{RESET}")
+        return 2
 
     # If it was not a draw and the player did not win,
     # the enemy must have won.
@@ -215,7 +204,7 @@ def handle_outcome(
             player.max_damage
         )
 
-        print(f"You deal {dmg_amount} damage to the enemy!")
+        print(f"You deal {GREEN}{BOLD}{dmg_amount}{RESET} damage to the enemy!")
 
         # Apply damage to the enemy.
         enemy.take_damage(dmg_amount)
@@ -229,7 +218,7 @@ def handle_outcome(
             enemy.max_damage
         )
 
-        print(f"You take {dmg_amount} damage!")
+        print(f"You take {RED}{BOLD}{dmg_amount}{RESET} damage!")
 
         # Apply damage to the player.
         player.take_damage(dmg_amount)
@@ -287,7 +276,7 @@ def flee():
     and returned to town.
     """
 
-    print("\nYou fled the battle and returned to town.")
+    print(f"\n{YELLOW}You fled the battle and returned to town.{RESET}")
 
 
 def defeat():
@@ -301,8 +290,8 @@ def defeat():
 4. End the program.
     """
 
-    print("\nYour health reached zero!")
-    print("Game over.")
+    print(f"\n{RED}{BOLD}Your health reached zero!")
+    print(f"Game over.{RESET}")
 
     # Pause before ending the program.
     input("Press Enter to exit...")
@@ -329,12 +318,12 @@ def victory(player: Player, enemy: Enemy):
     print()
 
     # Display the defeated enemy's name.
-    print(f"You defeated {enemy.name}!")
+    print(f"{GREEN}{BOLD}You defeated {enemy.name}!{RESET}")
 
     # Generate a random reward from 5 through 10 gold.
     gold = random.randint(5, 10)
 
-    print(f"You earned {gold} gold!")
+    print(f"You earned {YELLOW}{gold} gold{RESET}!")
 
     # Add the reward to the player's money.
     player.money += gold

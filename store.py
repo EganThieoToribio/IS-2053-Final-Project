@@ -19,7 +19,14 @@ from constants import (
     SCISSORS_MAX_DAMAGE_BONUS,
     CROWN_PRICE,
     EXTRA_LIFE_PRICE,
-    EXTRA_LIFE_ADDED
+    EXTRA_LIFE_ADDED,
+    RED,
+    GREEN,
+    YELLOW,
+    CYAN,
+    BLUE,
+    BOLD,
+    RESET,
 )
 
 
@@ -106,7 +113,7 @@ def shop(player: Player):
 
             # First, check whether the player already owns it.
             if player.has_weighted_rock == True:
-                print("You already own a Weighted Rock!")
+                print(f"{YELLOW}You already own a Weighted Rock!{RESET}")
 
             # Otherwise, check whether the player can afford it.
             elif player.money >= ROCK_PRICE:
@@ -122,14 +129,14 @@ def shop(player: Player):
                 # HINT: Look at the Player methods in game_utils.py.
                 player.update_min_dmg(ROCK_MIN_DAMAGE_BONUS)
 
-                print("You bought a Weighted Rock!")
+                print(f"{GREEN}You bought a Weighted Rock!{RESET}")
                 print(
                     f"Your minimum damage has increased to "
-                    f"{player.min_damage}."
+                    f"{BLUE}{player.min_damage}.{RESET}"
                 )
 
             else:
-                print("You do not have enough gold.")
+                print(f"{RED}You do not have enough gold.{RESET}")
 
         # ----------------------------------------------------
         # CHOICE 2: PAPER ARMOR
@@ -137,7 +144,7 @@ def shop(player: Player):
         elif player_store_choice == "2":
 
             if player.has_paper_armor == True:
-                print("You already own Paper Armor!")
+                print(f"{YELLOW}You already own Paper Armor!{RESET}")
 
             elif player.money >= PAPER_PRICE:
 
@@ -150,14 +157,14 @@ def shop(player: Player):
                 # Apply the maximum-health bonus.
                 player.update_max_health(PAPER_MAX_HEALTH_BONUS)
 
-                print("You bought Paper Armor!")
+                print(f"{GREEN}You bought Paper Armor!{RESET}")
                 print(
                     f"Your max health has increased to "
-                    f"{player.max_health}."
+                    f"{BLUE}{player.max_health}.{RESET}"
                 )
 
             else:
-                print("You do not have enough gold.")
+                print(f"{RED}You do not have enough gold.{RESET}")
 
         # ----------------------------------------------------
         # CHOICE 3: SHARPENED SCISSORS
@@ -165,7 +172,7 @@ def shop(player: Player):
         elif player_store_choice == "3":
 
             if player.has_sharpened_scissors == True:
-                print("You already own Sharpened Scissors!")
+                print(f"{YELLOW}You already own Sharpened Scissors!{RESET}")
 
             elif player.money >= SCISSORS_PRICE:
 
@@ -178,14 +185,14 @@ def shop(player: Player):
                 # Apply the maximum-damage bonus.
                 player.update_max_dmg(SCISSORS_MAX_DAMAGE_BONUS)
 
-                print("You bought Sharpened Scissors!")
+                print(f"{GREEN}You bought Sharpened Scissors!{RESET}")
                 print(
                     f"Your maximum damage has increased to "
-                    f"{player.max_damage}."
+                    f"{BLUE}{player.max_damage}.{RESET}"
                 )
 
             else:
-                print("You do not have enough gold.")
+                print(f"{RED}You do not have enough gold.{RESET}")
 
         # ----------------------------------------------------
         # CHOICE 4: EXTRA LIFE
@@ -193,7 +200,7 @@ def shop(player: Player):
         elif player_store_choice == "4":
 
             if player.has_extra_life == True:
-                print("You already have an extra life!")
+                print(f"{YELLOW}You already have an extra life!{RESET}")
 
             elif player.money >= EXTRA_LIFE_PRICE:
 
@@ -203,13 +210,13 @@ def shop(player: Player):
 
                 player.update_lives(EXTRA_LIFE_ADDED)
 
-                print("You bought an extra life!")
+                print(f"{GREEN}You bought an extra life!{RESET}")
                 print(
-                    "You now possess one extra life that can save you!"
+                    F"{GREEN}You now possess one extra life that can save you!{RESET}"
                 )
 
             else:
-                print("You do not have enough gold.")
+                print(f"{RED}You do not have enough gold.{RESET}")
 
         # ----------------------------------------------------
         # CHOICE 5: CROWN OF THE THREE HANDS
@@ -218,7 +225,7 @@ def shop(player: Player):
 
             # Check whether the player already owns the crown.
             if player.has_crown == True:
-                print("You already have the Crown of the Three Hands!")
+                print(f"{YELLOW}You already have the Crown of the Three Hands!{RESET}")
 
             # Otherwise, check whether the player can afford it.
             elif player.money >= CROWN_PRICE:
@@ -229,10 +236,10 @@ def shop(player: Player):
                 # The crown is the game's win condition.
                 player.has_crown = True
 
-                print("You bought the Crown of the Three Hands!")
+                print(f"{YELLOW}You bought the Crown of the Three Hands!{RESET}")
                 print(
                     "You now possess the legendary prize of "
-                    "Rock, Paper, Scissors!"
+                    f"{GREEN}Rock, Paper, Scissors!{RESET}"
                 )
 
                 # Leave the store immediately after purchasing it.
@@ -240,13 +247,13 @@ def shop(player: Player):
                 still_shopping = False
 
             else:
-                print("You do not have enough gold.")
+                print(f"{RED}You do not have enough gold.{RESET}")
 
         # ----------------------------------------------------
         # CHOICE 6: LEAVE
         # ----------------------------------------------------
         elif player_store_choice == "6":
-            print("You leave the shop.")
+            print(f"{CYAN}You leave the shop.{RESET}")
             still_shopping = False
 
         # Pause only if the player is staying in the store.
