@@ -1,9 +1,10 @@
-
 # ============================================================
 # STUDENT IMPLEMENTATION FILE
 # Complete each function below according to its docstring.
 # Do not change the provided function names or parameters.
 # ============================================================
+
+import sys
 
 from text import (
     MAIN_SCREEN,
@@ -93,6 +94,13 @@ def chose_what_to_do(player: Player) -> str:
     Returns:
         The validated choice as a string.
     """
+
+    # Do not allow a player with no health or reserve lives
+    # to continue navigating the town.
+    if not player.is_alive():
+        print("\nYou have no lives remaining. Game over!")
+        input("Press Enter to exit...")
+        sys.exit()
 
     # First, display the player's stats and inventory.
     display_stats(player)

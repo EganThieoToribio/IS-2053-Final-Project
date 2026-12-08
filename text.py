@@ -1,119 +1,246 @@
-# ============================================================
-# STUDENT IMPLEMENTATION FILE
-# Complete each function below according to its docstring.
-# Do not change the provided function names or parameters.
-# ============================================================
 
-import sys
-
-from text import (
-    MAIN_SCREEN,
-    VALID_MAIN_CHOICES,
-    MAIN_REPEAT_MESSAGE
+from constants import (
+    INN_PRICE,
+    ROCK_PRICE,
+    PAPER_PRICE,
+    SCISSORS_PRICE,
+    CROWN_PRICE,
+    EXTRA_LIFE_PRICE,
 )
 
-from game_utils import Player
+###############################################
+# GREETING
+###############################################
 
+GREETING_MESSAGE = """\
+Hello, Traveler! Welcome to the world of Ur.
+This is a land of shopping and fighting.
+What shall we call you in this strange land?
 
-def display_stats(player: Player):
-    """
-    Display the player's current statistics and inventory.
+"""
 
-    The function should display:
-    - current gold
-    - current health
-    - minimum damage
-    - maximum damage
+GREETING_REPEAT = """\
+Sorry, names here must be nonempty and contain only letters.
+Spaces, numbers, and punctuation are not allowed.
 
-    If at least one item is owned, display an INVENTORY heading
-    followed by only the items whose ownership flags are True.
-    If no items are owned, do not display the INVENTORY heading.
-    Displaying information must not change any player attributes.
+"""
 
-    Args:
-        player: The Player object representing the current player.
-    """
+###############################################
+# WIZARD
+###############################################
 
-    # Display the player's current stats.
-    print(f"Money:      {player.money}")
-    print(f"Health:     {player.health}")
-    print(f"Min Damage: {player.min_damage}")
-    print(f"Max Damage: {player.max_damage}")
+WIZARD_STATS_MESSAGE = """\
+The wizard waves his hands and reveals your starting stats:
+"""
 
-    # Only display INVENTORY if the player owns at least one item.
-    if (
-        player.has_weighted_rock
-        or player.has_paper_armor
-        or player.has_sharpened_scissors
-        or player.has_crown
-        or player.has_extra_life
-        or player.has_glock_with_a_switch
-    ):
-        print("\nINVENTORY:")
+WIZARD_CHOICE_MESSAGE = """\
+You may accept these stats, or ask the wizard to reroll them.
 
-        # Display only the items the player owns.
-        if player.has_weighted_rock:
-            print("- Weighted Rock")
+But beware...
+Each reroll will cost you one remaining letter.
+If you run out of letters, you will cease to exist!
+Your character's actual name remains unchanged.
 
-        if player.has_paper_armor:
-            print("- Paper Armor")
+Enter "1" to keep these stats
+Enter "2" to reroll
 
-        if player.has_sharpened_scissors:
-            print("- Sharpened Scissors")
+"""
 
-        if player.has_crown:
-            print("- Crown of the Three Hands")
+VALID_WIZARD_CHOICES = [
+    "1",
+    "2",
+]
 
-        if player.has_extra_life:
-            print("- Extra Life")
+WIZARD_REPEAT_MESSAGE = """\
+Sorry, please enter a valid option.
 
-        if player.has_glock_with_a_switch:
-            print("- Special Ability")
+Enter "1" to keep these stats
+Enter "2" to reroll
 
-    # Pause before returning to the town menu.
-    input("\nPress Enter to continue...")
+"""
 
+WIZARD_REROLL_MESSAGE = """\
+The wizard takes one of your remaining letters...
+"""
 
-def chose_what_to_do(player: Player) -> str:
-    """
-    Display the main town menu and ask the player what they want to do.
+WIZARD_GAME_OVER_MESSAGE = """\
+The wizard takes your final letter.
 
-    The function should:
-    1. Display the player's current statistics and inventory using
-       display_stats().
-    2. Display the main menu.
-    3. Include the player's name in the main menu message.
-    4. Ask the player to choose an action.
-    5. Validate the player's choice.
-    6. Continue asking until a valid choice is entered.
-    7. Return the valid choice.
+You have no letters left.
+Without a name, you cease to exist.
 
-    Args:
-        player: The Player object representing the current player.
+GAME OVER
+"""
 
-    Returns:
-        The validated choice as a string.
-    """
+###############################################
+# TOWN
+###############################################
 
-    # Do not allow a player with no health or reserve lives
-    # to continue navigating the town.
-    if not player.is_alive():
-        print("\nYou have no lives remaining. Game over!")
-        input("Press Enter to exit...")
-        sys.exit()
+MAIN_SCREEN = """
+~PLAYERNAME~, what would you like to do?
+Enter "1" for shopping
+Enter "2" for fighting
+Enter "3" for sleep
+Enter "4" for the Casino
+Or type "exit" if you are done with this nonsense!
+"""
 
-    # First, display the player's stats and inventory.
-    display_stats(player)
+VALID_MAIN_CHOICES = [
+    "1",
+    "2",
+    "3",
+    "4",
+    "exit",
+]
 
-    # Replace the placeholder with the player's actual name.
-    main_message = MAIN_SCREEN.replace("~PLAYERNAME~", player.name)
+MAIN_REPEAT_MESSAGE = """\
+Sorry, please enter a valid option.
+Enter "1" for shopping
+Enter "2" for fighting
+Enter "3" for sleep
+Enter "4" for the Casino
+Or type "exit" if you are done with this nonsense!
+"""
 
-    # Display the menu and get the player's choice.
-    game_state = input(main_message)
+###############################################
+# FIGHT OR RUN
+###############################################
 
-    # Validate the player's choice.
-    while game_state not in VALID_MAIN_CHOICES:
-        game_state = input(MAIN_REPEAT_MESSAGE)
+FIGHT_RUN_MESSAGE = """\
+You find yourself in an intense battle with ~ENEMYNAME~!
+You have ~HEALTH~ points of health.
+What will you do?!
+Enter "1" to fight
+Enter "2" to run
 
-    # Return the validated choice to game.py.
-    return game_state
+"""
+
+VALID_FIGHT_RUN_CHOICES = [
+    "1",
+    "2",
+]
+
+FIGHT_RUN_REPEAT_MESSAGE = """\
+Sorry, please enter either "1" or "2".
+
+"""
+
+###############################################
+# ROCK, PAPER, SCISSORS
+###############################################
+
+RPS_MESSAGE = """\
+You stand your ground and fight!
+Enter "1" for Rock
+Enter "2" for Paper
+Enter "3" for Scissors
+
+"""
+
+VALID_RPS_CHOICES = [
+    "1",
+    "2",
+    "3",
+]
+
+RPS_REPEAT_MESSAGE = """\
+Sorry, please enter a valid choice:
+"1" for Rock
+"2" for Paper
+"3" for Scissors
+"4" for Special Ability (if unlocked).
+
+"""
+
+###############################################
+# INN
+###############################################
+
+INN_MESSAGE = f"""\
+You enter a small inn.
+A room for the night costs {INN_PRICE} gold.
+Would you like to rest?
+Enter "1" to stay the night
+Enter "2" to leave the inn
+
+"""
+
+VALID_INN_CHOICES = [
+    "1",
+    "2",
+]
+
+INN_REPEAT_MESSAGE = """\
+Sorry, please enter either "1" or "2".
+Enter "1" to stay the night
+Enter "2" to leave the inn
+
+"""
+
+###############################################
+# STORE
+###############################################
+
+STORE_MESSAGE = f"""\
+Welcome to the Rock, Paper, Scissors Emporium!
+
+What would you like to buy?
+
+Enter "1" for Weighted Rock             - {ROCK_PRICE} gold
+Enter "2" for Paper Armor               - {PAPER_PRICE} gold
+Enter "3" for Sharpened Scissors        - {SCISSORS_PRICE} gold
+Enter "4" for Extra Life                - {EXTRA_LIFE_PRICE} gold
+Enter "5" for Crown of the Three Hands  - {CROWN_PRICE} gold
+Enter "6" to leave the shop
+
+"""
+
+VALID_STORE_CHOICES = [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+]
+
+STORE_REPEAT_MESSAGE = """\
+Sorry, please enter a valid option.
+
+Enter "1" for Weighted Rock
+Enter "2" for Paper Armor
+Enter "3" for Sharpened Scissors
+Enter "4" for Extra Life
+Enter "5" for Crown of the Three Hands
+Enter "6" to leave the shop
+
+"""
+
+###############################################
+# CASINO
+###############################################
+
+CASINO_MESSAGE = """\
+Welcome to the Casino!
+
+What game would you like to play?
+
+Enter "1" for Slots - 5 gold
+Enter "2" for Chance Challenge - 20 gold
+
+Enter "3" to leave the Casino
+"""
+
+VALID_CASINO_CHOICES = [
+    "1",
+    "2",
+    "3",
+]
+
+CASINO_REPEAT_MESSAGE = """\
+Sorry, please enter a valid option.
+
+Enter "1" for Slots
+Enter "2" for Chance Challenge
+Enter "3" to leave the Casino
+"""
