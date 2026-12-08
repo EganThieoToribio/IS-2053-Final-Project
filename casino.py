@@ -1,4 +1,5 @@
 
+import sys
 import random
 
 from game_utils import Player
@@ -25,7 +26,7 @@ def play_slots(player: Player):
     cost = SLOTS_PRICE
 
     if not player.pay_gold(cost):
-        print(F"{RED}You don't have enough gold to play!{RESET}")
+        print(f"{RED}You don't have enough gold to play!{RESET}")
         return
 
     symbols = ["🍒", "🍋", "⭐", "🔔"]
@@ -36,8 +37,8 @@ def play_slots(player: Player):
         random.choice(symbols),
     ]
 
-    print(F"\n{MAGENTA}The slots are spinning...{RESET}")
-    print(F"{BOLD}" + " | ".join(results) + f"{RESET}")
+    print(f"\n{MAGENTA}The slots are spinning...{RESET}")
+    print(f"{BOLD}" + " | ".join(results) + f"{RESET}")
 
     for round_number in range(1, 4):
         input(f"\nPress Enter for round {round_number}...")
@@ -46,9 +47,14 @@ def play_slots(player: Player):
         print(f"You rolled a {YELLOW}{BOLD}{roll}{RESET}!")
 
         if roll == 6:
-            print(f"{GREEN}{BOLD}You won! You unlocked the special item!{RESET}")
+            print(
+                f"{GREEN}{BOLD}"
+                "You won! You unlocked the special item!"
+                f"{RESET}"
+            )
             player.has_glock_with_a_switch = True
             return
+
         elif (
             results[0] == results[1]
             or results[1] == results[2]
@@ -56,17 +62,23 @@ def play_slots(player: Player):
         ):
             winnings = 8
             player.money += winnings
-            print(f"{GREEN}Nice! You won {YELLOW}{winnings} gold{GREEN}!{RESET}")
+
+            print(
+                f"{GREEN}Nice! You won "
+                f"{YELLOW}{winnings} gold{GREEN}!{RESET}"
+            )
 
         else:
             print(f"{RED}No match! Better luck next time.{RESET}")
 
     print(f"Remaining gold: {YELLOW}{player.money}{RESET}")
 
+
 def play_chance_challenge(player: Player):
     """Give the player three rounds to win a prize."""
 
     cost = CHANCE_CHALLENGE_PRICE
+
     if not player.pay_gold(cost):
         print(f"{RED}You don't have enough gold to play!{RESET}")
         return
@@ -75,13 +87,20 @@ def play_chance_challenge(player: Player):
     print("You have three rounds.")
 
     for round_number in range(1, 4):
+
         input(f"\nPress Enter for round {round_number}...")
 
         roll = random.randint(1, 6)
+
         print(f"You rolled a {YELLOW}{BOLD}{roll}{RESET}!")
 
         if roll == 6:
-            print(f"{GREEN}{BOLD}You won! You unlocked the special item!{RESET}")
+            print(
+                f"{GREEN}{BOLD}"
+                "You won! You unlocked the special item!"
+                f"{RESET}"
+            )
+
             player.has_glock_with_a_switch = True
             return
 
@@ -90,14 +109,28 @@ def play_chance_challenge(player: Player):
 
         else:
             print(f"{RED}You lost a life!{RESET}")
-            player.lives -= 1
 
+            player.update_lives(-1)
+
+            print(f"Remaining lives: {YELLOW}{player.lives}{RESET}")
+
+            # Check whether the player has any lives remaining.
             if player.lives <= 0:
+
                 player.lives = 0
-                print(f"{RED}{BOLD}You have no lives remaining!{RESET}")
-                return
+
+                print(
+                    f"\n{RED}{BOLD}"
+                    "You have no lives remaining!"
+                    f"\nGAME OVER!"
+                    f"{RESET}"
+                )
+
+                # Terminate the entire game.
+                sys.exit()
 
     print(f"{GREEN}You completed all three rounds!{RESET}")
+
 
 def gamble(player: Player):
     """Allow the player to choose a casino game."""
@@ -105,6 +138,7 @@ def gamble(player: Player):
     still_gambling = True
 
     while still_gambling:
+
         player_gambling_choice = input(CASINO_MESSAGE)
 
         while player_gambling_choice not in VALID_CASINO_CHOICES:
@@ -122,3 +156,4 @@ def gamble(player: Player):
 
         if still_gambling:
             input("Press Enter to continue...")
+
