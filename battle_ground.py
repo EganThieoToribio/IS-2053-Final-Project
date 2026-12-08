@@ -235,7 +235,7 @@ def battle(player: Player):
     # Create the enemy for this battle.
     enemy = Enemy(
         name="Clarg'ar",
-        health=6,
+        health=15,
         min_damage=1,
         max_damage=3
     )
