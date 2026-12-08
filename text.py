@@ -143,7 +143,11 @@ VALID_RPS_CHOICES = [
 ]
 
 RPS_REPEAT_MESSAGE = """\
-Sorry, please enter either "1", "2", or "3".
+Sorry, please enter a valid choice:
+"1" for Rock
+"2" for Paper
+"3" for Scissors
+"4" for Special Ability (if unlocked).
 
 """
 
@@ -232,11 +236,7 @@ VALID_CASINO_CHOICES = [
     "3",
 ]
 
-VALID_CASINO_CHOICES = [
-    "1",
-    "2",
-    "3",
-]
+
 
 CASINO_REPEAT_MESSAGE = """\
 Sorry, please enter a valid option.

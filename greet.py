@@ -1,3 +1,4 @@
+
 # ============================================================
 # STUDENT IMPLEMENTATION FILE
 # Complete each function below according to its docstring.
@@ -115,10 +116,10 @@ def display_stats(stats: dict[str, int]):
 
     print(WIZARD_STATS_MESSAGE)
 
-    print(f"Starting Money: {stats["money"]}")
-    print(f"Starting Health: {stats["health"]}")
-    print(f"Minimum Damage: {stats["min_damage"]}")
-    print(f"Maximum Damage: {stats["max_damage"]}")
+    print(f"Starting Money: {stats['money']}")
+    print(f"Starting Health: {stats['health']}")
+    print(f"Minimum Damage: {stats['min_damage']}")
+    print(f"Maximum Damage: {stats['max_damage']}")
 
 
 def wizard_reroll(player_name: str) -> dict[str, int]:
@@ -149,6 +150,7 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
     Returns:
         A dictionary containing the accepted starting statistics.
     """
+
     # The player begins with one letter for each character
     # in their name.
     letters_remaining = len(player_name)
@@ -175,10 +177,9 @@ def wizard_reroll(player_name: str) -> dict[str, int]:
         # Choice "1" means keep the current stats.
         if choice == "1":
             return stats
-        else:
-            
 
         # Otherwise, the player chose to reroll.
+        else:
             letters_remaining -= 1
 
         print(WIZARD_REROLL_MESSAGE)
@@ -233,12 +234,12 @@ def initialize_player() -> Player:
     # Use stats["health"] as the player's max_health.
     # Player automatically initializes current health to max_health.
     player = Player(
-    name=player_name,
-    money=stats["money"],
-    max_health=stats["health"],
-    min_damage=stats["min_damage"],
-    max_damage=stats["max_damage"],
-    lives=1,
-)
+        name=player_name,
+        money=stats["money"],
+        max_health=stats["health"],
+        min_damage=stats["min_damage"],
+        max_damage=stats["max_damage"],
+        lives=1,
+    )
 
     return player

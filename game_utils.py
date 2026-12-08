@@ -1,3 +1,4 @@
+
 import random
 
 ROCK = 1
@@ -9,12 +10,12 @@ MOVE_NAMES = {
     ROCK: "Rock",
     PAPER: "Paper",
     SCISSORS: "Scissors",
-    GLOCK: "Glock",
+    GLOCK: "Special Ability",
 }
 
 
 def choice_name(choice: int) -> str:
-    """Convert a numeric RPS choice (1-3) into a readable move name."""
+    """Convert a numeric RPS choice into a readable move name."""
     return MOVE_NAMES.get(choice, "Unknown")
 
 
@@ -35,6 +36,7 @@ class Player:
         self.max_damage = max(self.min_damage, max_damage)
         self.lives = max(0, lives)
         self.money = max(0, money)
+
         self.has_weighted_rock = False
         self.has_paper_armor = False
         self.has_sharpened_scissors = False
@@ -42,47 +44,69 @@ class Player:
         self.has_extra_life = False
         self.has_glock_with_a_switch = False
 
-
     def is_alive(self) -> bool:
         return self.health > 0
 
     def take_damage(self, dmg: int):
-        if dmg > 0:
-            self.health -= dmg
-            if self.health < 0:
-                self.health = 0
+        """Apply damage and use an available life if health reaches zero."""
+
+        if dmg <= 0:
+            return
+
+        self.health -= dmg
+
+        if self.health <= 0:
+            self.health = 0
+
+            if self.lives > 0:
+                self.lives -= 1
+                self.refill_health()
+
+                print("\nYou lost a life!")
+                print(f"Remaining lives: {self.lives}")
+                print("Your health has been restored!")
 
     def refill_health(self):
+        """Restore health to its maximum value."""
         self.health = self.max_health
 
     def pay_gold(self, price: int) -> bool:
         """Deduct gold if affordable; returns True if payment succeeded."""
+
         if price < 0:
             return False
+
         if self.money >= price:
             self.money -= price
             return True
+
         return False
 
     def update_lives(self, extra: int):
+        """Increase the player's available lives."""
         self.lives += extra
 
     def update_min_dmg(self, bonus: int):
         self.min_damage += bonus
+
         if self.min_damage < 0:
             self.min_damage = 0
+
         if self.max_damage < self.min_damage:
             self.max_damage = self.min_damage
 
     def update_max_dmg(self, bonus: int):
         self.max_damage += bonus
+
         if self.max_damage < self.min_damage:
             self.max_damage = self.min_damage
 
     def update_max_health(self, bonus: int):
         self.max_health += bonus
+
         if self.max_health < 1:
             self.max_health = 1
+
         if bonus > 0:
             self.health += bonus
         elif self.health > self.max_health:
@@ -90,21 +114,26 @@ class Player:
 
     def roll_damage(self) -> int:
         """Roll base damage between min_damage and max_damage."""
+
         if self.max_damage <= self.min_damage:
             return self.min_damage
+
         return random.randint(self.min_damage, self.max_damage)
 
-    def calculate_attack_damage(self, move_choice: int | None = None, won_round: bool = False) -> int:
+    def calculate_attack_damage(
+        self,
+        move_choice: int | None = None,
+        won_round: bool = False
+    ) -> int:
         """
         Calculate outgoing damage using base roll and owned items.
-        - Weighted Rock: +3 bonus damage when playing Rock (or winning with Rock).
-        - Sharpened Scissors: +3 bonus damage when playing Scissors (or winning with Scissors).
-        - Crown: +2 flat bonus damage on attacks.
         """
+
         dmg = self.roll_damage()
 
         if move_choice == ROCK and self.has_weighted_rock:
             dmg += 3
+
         elif move_choice == SCISSORS and self.has_sharpened_scissors:
             dmg += 3
 
@@ -113,20 +142,26 @@ class Player:
 
         return dmg
 
-    def calculate_damage_taken(self, incoming_dmg: int, move_choice: int | None = None) -> int:
+    def calculate_damage_taken(
+        self,
+        incoming_dmg: int,
+        move_choice: int | None = None
+    ) -> int:
         """
         Calculate damage actually taken after item mitigation.
-        - Paper Armor: reduces incoming damage by 2 (minimum 1 if incoming_dmg > 0).
         """
+
         if incoming_dmg <= 0:
             return 0
 
         reduced = incoming_dmg
+
         if self.has_paper_armor:
             reduced -= 2
 
         if reduced < 1:
             return 1
+
         return reduced
 
 
@@ -156,18 +191,33 @@ class Enemy:
     def roll_damage(self) -> int:
         if self.max_damage <= self.min_damage:
             return self.min_damage
+
         return random.randint(self.min_damage, self.max_damage)
 
     def take_damage(self, dmg: int):
         if dmg > 0:
             self.health -= dmg
+
             if self.health < 0:
                 self.health = 0
 
 
 if __name__ == "__main__":
-    p = Player("Hero", max_health=30, money=25, min_damage=4, max_damage=7)
-    e = Enemy("Goblin", health=20, min_damage=3, max_damage=6)
+    p = Player(
+        "Hero",
+        max_health=30,
+        money=25,
+        min_damage=4,
+        max_damage=7,
+        lives=1
+    )
+
+    e = Enemy(
+        "Goblin",
+        health=20,
+        min_damage=3,
+        max_damage=6
+    )
 
     p.has_weighted_rock = True
     p.has_paper_armor = True
@@ -179,5 +229,14 @@ if __name__ == "__main__":
     incoming = p.calculate_damage_taken(e.roll_damage(), move_choice=ROCK)
     p.take_damage(incoming)
 
-    print(f"{p.name} used Rock ({atk} dmg) vs {e.name}'s {choice_name(enemy_move)} -> Enemy HP: {e.health}/{e.max_health}")
-    print(f"{e.name} hit {p.name} for {incoming} -> Player HP: {p.health}/{p.max_health}, Gold: {p.money}")
+    print(
+        f"{p.name} used Rock ({atk} damage) against "
+        f"{e.name}'s {choice_name(enemy_move)}."
+    )
+
+    print(f"Enemy HP: {e.health}/{e.max_health}")
+
+    print(
+        f"Player HP: {p.health}/{p.max_health}, "
+        f"Lives: {p.lives}, Gold: {p.money}"
+    )

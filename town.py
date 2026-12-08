@@ -1,3 +1,4 @@
+
 # ============================================================
 # STUDENT IMPLEMENTATION FILE
 # Complete each function below according to its docstring.
@@ -28,36 +29,28 @@ def display_stats(player: Player):
     If no items are owned, do not display the INVENTORY heading.
     Displaying information must not change any player attributes.
 
-    The inventory should display each item the player currently owns:
-    - Weighted Rock
-    - Paper Armor
-    - Sharpened Scissors
-    - Crown of the Three Hands
-
-    After displaying the player's information, pause until the
-    player presses Enter.
-
     Args:
         player: The Player object representing the current player.
     """
 
     # Display the player's current stats.
-    # HINT: Look at the attributes available in the Player class.
     print(f"Money:      {player.money}")
-    print(f"Health:     {player.max_health}")
+    print(f"Health:     {player.health}")
     print(f"Min Damage: {player.min_damage}")
     print(f"Max Damage: {player.max_damage}")
 
     # Only display INVENTORY if the player owns at least one item.
-    #
-    # HINT:
-    # Use "or" to check the player's item attributes.
-    if (player.has_weighted_rock or player.has_paper_armor or player.has_sharpened_scissors or player.has_crown):
+    if (
+        player.has_weighted_rock
+        or player.has_paper_armor
+        or player.has_sharpened_scissors
+        or player.has_crown
+        or player.has_extra_life
+        or player.has_glock_with_a_switch
+    ):
         print("\nINVENTORY:")
 
-        # Check each item separately.
-        # If the player owns it, display its name.
-
+        # Display only the items the player owns.
         if player.has_weighted_rock:
             print("- Weighted Rock")
 
@@ -69,6 +62,12 @@ def display_stats(player: Player):
 
         if player.has_crown:
             print("- Crown of the Three Hands")
+
+        if player.has_extra_life:
+            print("- Extra Life")
+
+        if player.has_glock_with_a_switch:
+            print("- Special Ability")
 
     # Pause before returning to the town menu.
     input("\nPress Enter to continue...")
@@ -92,23 +91,13 @@ def chose_what_to_do(player: Player) -> str:
         player: The Player object representing the current player.
 
     Returns:
-        The validated choice as a string:
-        - "1" for shopping
-        - "2" for fighting
-        - "3" for resting
-        - "exit" for quitting
+        The validated choice as a string.
     """
 
     # First, display the player's stats and inventory.
     display_stats(player)
 
-    # MAIN_SCREEN contains the placeholder:
-    # ~PLAYERNAME~
-    #
-    # Replace it with the player's actual name.
-    #
-    # HINT:
-    # my_string.replace("old text", "new text")
+    # Replace the placeholder with the player's actual name.
     main_message = MAIN_SCREEN.replace("~PLAYERNAME~", player.name)
 
     # Display the menu and get the player's choice.
