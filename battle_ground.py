@@ -7,8 +7,8 @@
 import sys
 import random
 
-from constants import RPS_MAP, RED, GREEN, YELLOW, CYAN, BOLD, RESET
-from game_utils import Player, Enemy
+from constants import RPS_MAP, GLOCK_WITH_A_SWITCH_DAMAGE, RED, GREEN, YELLOW, CYAN, BOLD, RESET
+from game_utils import Player, Enemy, GLOCK
 from text import (
     FIGHT_RUN_MESSAGE,
     VALID_FIGHT_RUN_CHOICES,
@@ -75,7 +75,14 @@ def determine_rps_winner(
         2 if the enemy wins.
         3 if the round is a draw.
     """
-
+    if player_rps_choice == GLOCK:
+        enemy_choice_text = RPS_MAP[enemy_rps_choice]
+        print()
+        print(f"You picked: {CYAN}{BOLD}Glock with a Switch{RESET}")
+        print(f"They picked: {RED}{enemy_choice_text}{RESET}")
+        print()
+        print(f"{GREEN}{BOLD}BRRRRRR! The Glock with a switch shreds {enemy_choice_text}!{RESET}")
+        return 1
     # Convert the numeric choices into words.
     player_choice_text = RPS_MAP[player_rps_choice]
     enemy_choice_text = RPS_MAP[enemy_rps_choice]
@@ -120,7 +127,8 @@ def determine_rps_winner(
 def handle_outcome(
     rps_outcome: int,
     player: Player,
-    enemy: Enemy
+    enemy: Enemy,
+    player_rps_choice: int = 0,
 ):
     """
     Apply damage based on the result of a Rock-Paper-Scissors round.
@@ -129,10 +137,13 @@ def handle_outcome(
     # Player wins: enemy takes damage.
     if rps_outcome == 1:
 
-        dmg_amount = random.randint(
-            player.min_damage,
-            player.max_damage
-        )
+        if player_rps_choice == GLOCK and player.has_glock_with_a_switch:
+            dmg_amount = GLOCK_WITH_A_SWITCH_DAMAGE
+        else:
+            dmg_amount = random.randint(
+                player.min_damage,
+                player.max_damage
+            )
 
         print(
             f"You deal {GREEN}{BOLD}{dmg_amount}{RESET} "
@@ -140,7 +151,6 @@ def handle_outcome(
         )
 
         enemy.take_damage(dmg_amount)
-
     # Enemy wins: player takes damage.
     elif rps_outcome == 2:
 
@@ -152,37 +162,34 @@ def handle_outcome(
         print(f"You take {RED}{BOLD}{dmg_amount}{RESET} damage!")
 
         player.take_damage(dmg_amount)
-
     # Draw: no damage.
     elif rps_outcome == 3:
         pass
 
 
-def rps(player: Player, enemy: Enemy) -> int:
+def rps(player: Player, enemy: Enemy) -> tuple[int, int]:
     """
     Run one Rock-Paper-Scissors round.
     """
 
-    # Ask the player to choose Rock, Paper, or Scissors.
-    player_rps_choice = input(RPS_MESSAGE).strip()
+    valid_choices = list(VALID_RPS_CHOICES)
+    prompt = RPS_MESSAGE
 
-    # Validate the player's choice.
-    while player_rps_choice not in VALID_RPS_CHOICES:
+    if player.has_glock_with_a_switch:
+        valid_choices.append(str(GLOCK))
+        prompt = f'{RPS_MESSAGE}Enter {RED}"{GLOCK}"{RESET} for Glock with a Switch\n\n'
+
+    player_rps_choice = input(prompt).strip()
+
+    while player_rps_choice not in valid_choices:
         player_rps_choice = input(RPS_REPEAT_MESSAGE).strip()
 
-    # Convert the player's choice into an integer.
-    player_rps_choice = int(player_rps_choice)
-
-    # Generate the enemy's choice.
+    choice_num = int(player_rps_choice)
     enemy_rps_choice = enemy.rps_choice()
 
-    # Determine the winner.
-    rps_outcome = determine_rps_winner(
-        player_rps_choice,
-        enemy_rps_choice
-    )
+    rps_outcome = determine_rps_winner(choice_num, enemy_rps_choice)
 
-    return rps_outcome
+    return rps_outcome, choice_num
 
 
 def flee():
@@ -253,10 +260,10 @@ def battle(player: Player):
         if fight_run_choice == "1":
 
             # Play one RPS round.
-            rps_outcome = rps(player, enemy)
+            rps_outcome, player_rps_choice = rps(player, enemy)
 
             # Apply damage based on the result.
-            handle_outcome(rps_outcome, player, enemy)
+            handle_outcome(rps_outcome, player, enemy, player_rps_choice)
 
         # Choice "2" means run.
         elif fight_run_choice == "2":
