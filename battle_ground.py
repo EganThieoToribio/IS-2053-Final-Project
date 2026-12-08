@@ -101,15 +101,17 @@ def determine_rps_winner(
 def handle_outcome(
     rps_outcome: int,
     player: Player,
-    enemy: Enemy
+    enemy: Enemy,
+    player_move: int | None = None
 ):
     """Apply damage based on the result of an RPS round."""
 
     if rps_outcome == 1:
 
-        dmg_amount = random.randint(
-            player.min_damage,
-            player.max_damage
+        # Calculate damage, including the player's item bonuses.
+        dmg_amount = player.calculate_attack_damage(
+            move_choice=player_move,
+            won_round=True
         )
 
         print(f"You deal {dmg_amount} damage to the enemy!")
@@ -117,10 +119,10 @@ def handle_outcome(
 
     elif rps_outcome == 2:
 
-        dmg_amount = random.randint(
-            enemy.min_damage,
-            enemy.max_damage
-        )
+        # Calculate incoming damage after Paper Armor mitigation.
+        incoming_damage = enemy.roll_damage()
+
+        dmg_amount = player.calculate_damage_taken(incoming_damage)
 
         print(f"You take {dmg_amount} damage!")
         player.take_damage(dmg_amount)
@@ -129,15 +131,15 @@ def handle_outcome(
         print("It's a draw! No damage was dealt.")
 
 
-def rps(player: Player, enemy: Enemy) -> int:
+def rps(player: Player, enemy: Enemy) -> tuple[int, int | None]:
     """
     Run one Rock-Paper-Scissors round.
 
     Returns:
-        1 = Player wins.
-        2 = Enemy wins.
-        3 = Draw.
-        4 = Player selected the special ability.
+        (1, move) = Player wins.
+        (2, move) = Enemy wins.
+        (3, move) = Draw.
+        (4, None) = Player selected the special ability.
     """
 
     # Check whether the player unlocked the special ability.
@@ -156,7 +158,11 @@ def rps(player: Player, enemy: Enemy) -> int:
 
     # Validate the player's choice.
     while player_rps_choice not in valid_choices:
-        print(RPS_REPEAT_MESSAGE)
+        if player.has_glock_with_a_switch:
+            print(RPS_REPEAT_MESSAGE)
+        else:
+            print("Please enter 1, 2, or 3.")
+
         player_rps_choice = input().strip()
 
     # Convert the player's choice to an integer.
@@ -164,7 +170,7 @@ def rps(player: Player, enemy: Enemy) -> int:
 
     # Return 4 if the player selected the special ability.
     if player_rps_choice == 4:
-        return 4
+        return 4, None
 
     # Generate the enemy's RPS choice.
     enemy_rps_choice = enemy.rps_choice()
@@ -175,7 +181,7 @@ def rps(player: Player, enemy: Enemy) -> int:
         enemy_rps_choice
     )
 
-    return rps_outcome
+    return rps_outcome, player_rps_choice
 
 
 def flee():
@@ -224,12 +230,9 @@ def use_special_ability(player: Player, enemy: Enemy):
 
     # Outcome 2: Failure.
     elif outcome == 2:
-        damage = random.randint(
-            enemy.min_damage,
-            enemy.max_damage
-        )
+        incoming_damage = enemy.roll_damage() * 2
 
-        damage *= 2
+        damage = player.calculate_damage_taken(incoming_damage)
 
         print(f"Special Ability failed! You take {damage} damage!")
         player.take_damage(damage)
@@ -245,6 +248,11 @@ def use_special_ability(player: Player, enemy: Enemy):
 
 def battle(player: Player):
     """Run one complete battle encounter."""
+
+    # Check whether the player can still battle.
+    if not player.is_alive():
+        defeat()
+        return
 
     # Create the enemy for this battle.
     enemy = Enemy(
@@ -268,7 +276,7 @@ def battle(player: Player):
         if fight_run_choice == "1":
 
             # Play one RPS round.
-            rps_outcome = rps(player, enemy)
+            rps_outcome, player_move = rps(player, enemy)
 
             # Check whether the player selected the special ability.
             if rps_outcome == 4:
@@ -276,7 +284,12 @@ def battle(player: Player):
 
             # Otherwise, handle the normal RPS outcome.
             else:
-                handle_outcome(rps_outcome, player, enemy)
+                handle_outcome(
+                    rps_outcome,
+                    player,
+                    enemy,
+                    player_move
+                )
 
         # Choice "2" means run.
         elif fight_run_choice == "2":

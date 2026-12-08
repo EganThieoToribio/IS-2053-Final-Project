@@ -84,6 +84,9 @@ def randomize_stats() -> dict[str, int]:
     starting_min_dmg = random.randint(STARTING_MIN_DMG_LOW, STARTING_MIN_DMG_HIGH)
     starting_max_dmg = random.randint(STARTING_MAX_DMG_LOW, STARTING_MAX_DMG_HIGH)
 
+    # Keep the maximum damage at least as high as minimum damage.
+    starting_max_dmg = max(starting_min_dmg, starting_max_dmg)
+
     # Return a dictionary containing the four values above.
     return {
         "money": starting_money,

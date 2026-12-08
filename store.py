@@ -12,11 +12,9 @@ from text import (
 )
 from constants import (
     ROCK_PRICE,
-    ROCK_MIN_DAMAGE_BONUS,
     PAPER_PRICE,
     PAPER_MAX_HEALTH_BONUS,
     SCISSORS_PRICE,
-    SCISSORS_MAX_DAMAGE_BONUS,
     CROWN_PRICE,
     EXTRA_LIFE_PRICE,
     EXTRA_LIFE_ADDED
@@ -30,54 +28,56 @@ def shop(player: Player):
     The function should:
     1. Display the store menu and ask what the player wants to buy.
     2. Continue asking until a valid choice is entered.
-       Invalid choices must not change the player's gold,
-       inventory, health, or damage.
+       Invalid choices must not change the player's attributes.
     3. Process the selected purchase or leave action.
     4. Repeat the menu until the player leaves or purchases the crown.
-
-    The store contains the following items:
 
     Choice "1": Weighted Rock
         - Costs ROCK_PRICE gold.
         - Can only be purchased once.
         - Set player.has_weighted_rock to True.
-        - Increase minimum damage by ROCK_MIN_DAMAGE_BONUS.
+        - Adds 3 damage when the player wins using Rock.
 
     Choice "2": Paper Armor
         - Costs PAPER_PRICE gold.
         - Can only be purchased once.
         - Set player.has_paper_armor to True.
         - Increase maximum health by PAPER_MAX_HEALTH_BONUS.
+        - Reduce incoming damage by 2, with a minimum of 1 damage.
         - Leave current health unchanged.
 
     Choice "3": Sharpened Scissors
         - Costs SCISSORS_PRICE gold.
         - Can only be purchased once.
         - Set player.has_sharpened_scissors to True.
-        - Increase maximum damage by SCISSORS_MAX_DAMAGE_BONUS.
+        - Adds 3 damage when the player wins using Scissors.
 
-    Choice "4": Crown of the Three Hands
+    Choice "4": Extra Life
+        - Costs EXTRA_LIFE_PRICE gold.
+        - Can only be purchased once.
+        - Set player.has_extra_life to True.
+        - Increase the player's available reserve lives by EXTRA_LIFE_ADDED.
+
+    Choice "5": Crown of the Three Hands
         - Costs CROWN_PRICE gold.
         - Can only be purchased once.
         - Set player.has_crown to True.
         - Immediately leave the store after a successful purchase.
-          The main game handles displaying the win message.
+
+    Choice "6": Leave
+        - Display a departure message.
+        - Leave all player attributes unchanged.
+        - Exit the store and return to the main game.
 
     For each purchase attempt:
         - Check whether the player already owns the item first.
         - If already owned, display an appropriate message.
-        - Otherwise, check whether the player has at least the price.
-          A player with exactly the required gold can buy the item.
+        - Otherwise, check whether the player has enough gold.
         - If affordable, subtract the price exactly once and apply
-          the item's ownership flag and bonus, when applicable.
+          the item's ownership flag and bonus.
         - Display a message confirming a successful purchase.
         - If unaffordable, display an insufficient-gold message.
-        - Rejected purchases must leave all player attributes unchanged.
-
-    Choice "5": Leave
-        - Display a departure message.
-        - Leave all player attributes unchanged.
-        - Exit the store and return to the main game.
+        - Rejected purchases must leave player attributes unchanged.
 
     Pause for Enter after each purchase attempt while the player
     remains in the store, including unsuccessful attempts.
@@ -118,10 +118,6 @@ def shop(player: Player):
                 # Mark the item as owned.
                 player.has_weighted_rock = True 
 
-                # Apply the minimum-damage bonus.
-                # HINT: Look at the Player methods in game_utils.py.
-                player.update_min_dmg(ROCK_MIN_DAMAGE_BONUS)
-
                 print("You bought a Weighted Rock!")
                 print(
                     f"Your minimum damage has increased to "
@@ -147,7 +143,8 @@ def shop(player: Player):
                 # Mark the item as owned.
                 player.has_paper_armor = True
 
-                # Apply the maximum-health bonus.
+                # Apply the maximum-health bonus without healing
+                # the player's current health.
                 player.update_max_health(PAPER_MAX_HEALTH_BONUS)
 
                 print("You bought Paper Armor!")
@@ -174,9 +171,6 @@ def shop(player: Player):
 
                 # Mark the item as owned.
                 player.has_sharpened_scissors = True
-
-                # Apply the maximum-damage bonus.
-                player.update_max_dmg(SCISSORS_MAX_DAMAGE_BONUS)
 
                 print("You bought Sharpened Scissors!")
                 print(

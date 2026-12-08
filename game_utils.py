@@ -1,6 +1,11 @@
 
 import random
 
+from constants import (
+    ROCK_MIN_DAMAGE_BONUS,
+    SCISSORS_MAX_DAMAGE_BONUS,
+)
+
 ROCK = 1
 PAPER = 2
 SCISSORS = 3
@@ -45,12 +50,12 @@ class Player:
         self.has_glock_with_a_switch = False
 
     def is_alive(self) -> bool:
-        return self.health > 0
+        return self.health > 0 or self.lives > 0
 
     def take_damage(self, dmg: int):
         """Apply damage and use an available life if health reaches zero."""
 
-        if dmg <= 0:
+        if dmg <= 0 or self.health <= 0:
             return
 
         self.health -= dmg
@@ -84,7 +89,7 @@ class Player:
 
     def update_lives(self, extra: int):
         """Increase the player's available lives."""
-        self.lives += extra
+        self.lives = max(0, self.lives + extra)
 
     def update_min_dmg(self, bonus: int):
         self.min_damage += bonus
@@ -102,14 +107,14 @@ class Player:
             self.max_damage = self.min_damage
 
     def update_max_health(self, bonus: int):
+        """Increase maximum health without changing current health."""
+
         self.max_health += bonus
 
         if self.max_health < 1:
             self.max_health = 1
 
-        if bonus > 0:
-            self.health += bonus
-        elif self.health > self.max_health:
+        if self.health > self.max_health:
             self.health = self.max_health
 
     def roll_damage(self) -> int:
@@ -132,10 +137,10 @@ class Player:
         dmg = self.roll_damage()
 
         if move_choice == ROCK and self.has_weighted_rock:
-            dmg += 3
+            dmg += ROCK_MIN_DAMAGE_BONUS
 
         elif move_choice == SCISSORS and self.has_sharpened_scissors:
-            dmg += 3
+            dmg += SCISSORS_MAX_DAMAGE_BONUS
 
         if self.has_crown:
             dmg += 2
